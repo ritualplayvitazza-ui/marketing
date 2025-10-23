@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Briefing de Marketing | Vitazza</title>
+  <style>
+    :root {
+      --bg: #0f172a; /* slate-900 */
+      --card: #111827; /* gray-900 */
+      --muted: #94a3b8; /* slate-400 */
+      --text: #e5e7eb; /* gray-200 */
+      --accent: #22c55e; /* green-500 */
+      --accent-2: #a855f7; /* violet-500 */
+      --danger: #ef4444; /* red-500 */
+      --border: #1f2937; /* gray-800 */
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 10% 0%, #1e293b, var(--bg)) fixed;
+      color: var(--text);
+    }
+    .container { max-width: 980px; margin: 32px auto; padding: 0 16px; }
+    .header {
+      display: grid; gap: 12px; margin-bottom: 20px;
+    }
+    .title { font-size: 28px; font-weight: 800; letter-spacing: 0.2px; }
+    .subtitle { color: var(--muted); }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    form { display: grid; gap: 16px; }
+    .row { display: grid; gap: 10px; }
+    @media(min-width: 720px){
+      .row.cols-2 { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .row.cols-3 { grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    }
+    label { font-weight: 600; }
+    .hint { font-size: 12px; color: var(--muted); }
+    input[type="text"], input[type="email"], input[type="url"], input[type="number"], input[type="date"], textarea, select {
+      width: 100%; background: #0b1220; color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+      outline: none; transition: border-color .15s ease;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent-2); }
+    .group { display: grid; gap: 6px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    button, .btn {
+      appearance: none; border: 1px solid var(--border); background: #0b1220; color: var(--text);
+      padding: 10px 14px; border-radius: 10px; cursor: pointer; font-weight: 600;
+    }
+    button.primary { background: linear-gradient(90deg, var(--accent-2), #06b6d4); border-color: transparent; }
+    button.success { background: linear-gradient(90deg, var(--accent), #16a34a); border-color: transparent; }
+    button.warn { background: linear-gradient(90deg, #f59e0b, #d97706); border-color: transparent; }
+    button.danger { background: linear-gradient(90deg, var(--danger), #b91c1c); border-color: transparent; }
+    .footer { margin: 22px 0; color: var(--muted); font-size: 12px; text-align: center; }
+    .tag { display: inline-block; padding: 2px 8px; border: 1px dashed var(--border); color: var(--muted); border-radius: 999px; font-size: 12px; }
+    .divider { height: 1px; background: var(--border); margin: 8px 0 4px; }
+    .summary { white-space: pre-wrap; background: #0b1220; border: 1px dashed var(--border); padding: 12px; border-radius: 10px; }
+    .pill { background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.25); padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 1px, 1px); border: 0; }
+    @media print {
+      body { background: #fff; color: #000; }
+      .card, .container { box-shadow: none; }
+      .actions { display: none; }
+      .hint { color: #333; }
+      input, textarea, select { border: 1px solid #bbb; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title">Briefing de Marketing</div>
+      <div class="subtitle">Responda as perguntas. No final, você pode <span class="pill">Exportar CSV</span>, <span class="pill">Exportar JSON</span> ou <span class="pill">Imprimir em PDF</span>. Os rascunhos ficam salvos automaticamente neste navegador.</div>
+    </div>
+
+    <div class="card">
+      <form id="briefingForm">
+        <!-- Campos básicos -->
+        <div class="row cols-2">
+          <div class="group">
+            <label for="solicitante">Solicitante</label>
+            <input id="solicitante" name="Solicitante" type="text" placeholder="Nome de quem solicita" required />
+          </div>
+          <div class="group">
+            <label for="email">E-mail</label>
+            <input id="email" name="E-mail" type="email" placeholder="seu@exemplo.com" />
+          </div>
+        </div>
+
+        <div class="row cols-3">
+          <div class="group">
+            <label for="area">Área/Time</label>
+            <select id="area" name="Área/Time">
+              <option value="Comercial">Comercial</option>
+              <option value="Marketing" selected>Marketing</option>
+              <option value="Produto">Produto</option>
+              <option value="Operações">Operações</option>
+              <option value="Diretoria">Diretoria</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+          <div class="group">
+            <label for="prazo">Prazo (data de entrega)</label>
+            <input id="prazo" name="Prazo" type="date" />
+          </div>
+          <div class="group">
+            <label for="prioridade">Prioridade</label>
+            <select id="prioridade" name="Prioridade">
+              <option value="Baixa">Baixa</option>
+              <option value="Média" selected>Média</option>
+              <option value="Alta">Alta</option>
+              <option value="Crítica">Crítica</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Perguntas de briefing -->
+        <div class="group">
+          <label for="objetivo">Objetivo da campanha/peça</label>
+          <textarea id="objetivo" name="Objetivo" placeholder="O que precisa acontecer? Ex: gerar leads para Black Vitazza, reforçar marca, lançar produto..."></textarea>
+        </div>
+
+        <div class="row cols-2">
+          <div class="group">
+            <label for="publico">Público-alvo</label>
+            <textarea id="publico" name="Público-alvo" placeholder="Quem queremos atingir? Segmentos, persona, regiões..."></textarea>
+          </div>
+          <div class="group">
+            <label for="proposta">Proposta de valor/mensagem central</label>
+            <textarea id="proposta" name="Mensagem" placeholder="Qual ideia principal precisa ficar clara?"></textarea>
+          </div>
+        </div>
+
+        <div class="row cols-2">
+          <div class="group">
+            <label for="canais">Canais e formatos</label>
+            <textarea id="canais" name="Canais e formatos" placeholder="Ex: Instagram Reels, Feed, Stories, YouTube, E-mail, Banner, Impressos..."></textarea>
+          </div>
+          <div class="group">
+            <label for="entregaveis">Entregáveis</label>
+            <textarea id="entregaveis" name="Entregáveis" placeholder="O que deve ser produzido exatamente? Dimensões, quantidades, variações..."></textarea>
+          </div>
+        </div>
+
+        <div class="row cols-2">
+          <div class="group">
+            <label for="tone">Tom e referências</label>
+            <textarea id="tone" name="Tom e referências" placeholder="Ex: institucional, emocional, técnico. Links de referência e KVs."></textarea>
+          </div>
+          <div class="group">
+            <label for="produtos">Produtos Vitazza envolvidos</label>
+            <textarea id="produtos" name="Produtos" placeholder="Liste somente produtos reais da Vitazza a serem usados."></textarea>
+          </div>
+        </div>
+
+        <div class="row cols-3">
+          <div class="group">
+            <label for="orcamento">Orçamento (R$)</label>
+            <input id="orcamento" name="Orçamento (R$)" type="number" inputmode="decimal" step="0.01" placeholder="Ex: 1500" />
+          </div>
+          <div class="group">
+            <label for="kpis">KPIs/sucesso</label>
+            <input id="kpis" name="KPIs" type="text" placeholder="Ex: leads, CTR, alcance, vendas..." />
+          </div>
+          <div class="group">
+            <label for="restricoes">Restrições e não pode</label>
+            <input id="restricoes" name="Restrições" type="text" placeholder="Ex: prazos rígidos, marcas proibidas, sem rostos..." />
+          </div>
+        </div>
+
+        <div class="group">
+          <label for="assets">Materiais disponíveis</label>
+          <textarea id="assets" name="Materiais" placeholder="Logos, fotos, textos, códigos, pastas, links do Drive/Dropbox."></textarea>
+          <div class="hint">Para anexos, cole os links. Este arquivo é 100% local e não faz upload.</div>
+        </div>
+
+        <div class="group">
+          <label for="obs">Observações</label>
+          <textarea id="obs" name="Observações" placeholder="Algo mais que a equipe precisa saber?"></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary">Gerar resumo</button>
+          <button type="button" class="success" id="btnExportCsv" title="Baixa um .csv com as respostas">Exportar CSV</button>
+          <button type="button" class="success" id="btnExportJson" title="Baixa um .json com as respostas">Exportar JSON</button>
+          <button type="button" class="warn" id="btnCopy">Copiar tudo</button>
+          <button type="button" id="btnPrint">Imprimir/PDF</button>
+          <button type="button" class="danger" id="btnClear">Limpar rascunho</button>
+        </div>
+      </form>
+    </div>
+
+    <div style="height:12px"></div>
+
+    <div class="card">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+        <strong>Resumo</strong>
+        <span id="stamp" class="tag" aria-live="polite"></span>
+      </div>
+      <div id="summary" class="summary" tabindex="0">Preencha o formulário e clique em “Gerar resumo”.</div>
+    </div>
+
+    <div class="footer">Este é um arquivo estático. Nenhum dado é enviado para servidores. Use os botões de exportação para salvar ou compartilhar com sua equipe.</div>
+  </div>
+
+  <script>
+    // Utilidades
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+    const FORM_ID = 'briefingForm';
+    const STORE_KEY = 'vitazza_briefing_v1';
+
+    function serializeForm() {
+      const data = {};
+      $$('#' + FORM_ID + ' [name]').forEach(el => {
+        if (el.type === 'checkbox') {
+          data[el.name] = el.checked;
+        } else {
+          data[el.name] = el.value?.trim?.() ?? '';
+        }
+      });
+      return data;
+    }
+
+    function fillForm(data = {}) {
+      $$('#' + FORM_ID + ' [name]').forEach(el => {
+        const v = data[el.name];
+        if (v == null) return;
+        if (el.type === 'checkbox') el.checked = Boolean(v); else el.value = v;
+      });
+    }
+
+    function timestamp() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function toCSV(obj) {
+      const entries = Object.entries(obj);
+      const esc = (s) => '"' + String(s).replaceAll('"', '""') + '"';
+      const header = entries.map(([k]) => esc(k)).join(',');
+      const row = entries.map(([,v]) => esc(v)).join(',');
+      return header + "\n" + row + "\n";
+    }
+
+    function download(filename, text, mime = 'text/plain;charset=utf-8') {
+      const blob = new Blob([text], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderSummary(obj) {
+      const lines = Object.entries(obj).map(([k, v]) => `• ${k}:\n${v || '-'}\n`);
+      return lines.join('\n');
+    }
+
+    function saveDraft() {
+      const data = serializeForm();
+      localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    }
+
+    function loadDraft() {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return {};
+      try { return JSON.parse(raw) || {}; } catch { return {}; }
+    }
+
+    function clearDraft() {
+      localStorage.removeItem(STORE_KEY);
+    }
+
+    // Eventos
+    document.addEventListener('DOMContentLoaded', () => {
+      // Restaurar rascunho
+      const draft = loadDraft();
+      if (draft && Object.keys(draft).length) {
+        fillForm(draft);
+        $('#summary').textContent = renderSummary(draft);
+        $('#stamp').textContent = 'Rascunho restaurado';
+      }
+
+      // Autosave
+      $$('#' + FORM_ID + ' [name]').forEach(el => {
+        el.addEventListener('input', saveDraft);
+        el.addEventListener('change', saveDraft);
+      });
+
+      // Submit -> gerar resumo
+      $('#' + FORM_ID).addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = serializeForm();
+        $('#summary').textContent = renderSummary(data);
+        $('#stamp').textContent = 'Gerado em ' + timestamp();
+      });
+
+      // Export CSV
+      $('#btnExportCsv').addEventListener('click', () => {
+        const data = serializeForm();
+        const csv = toCSV(data);
+        download(`briefing-${Date.now()}.csv`, csv, 'text/csv;charset=utf-8');
+      });
+
+      // Export JSON
+      $('#btnExportJson').addEventListener('click', () => {
+        const data = serializeForm();
+        download(`briefing-${Date.now()}.json`, JSON.stringify(data, null, 2), 'application/json');
+      });
+
+      // Copiar
+      $('#btnCopy').addEventListener('click', async () => {
+        const data = serializeForm();
+        const txt = renderSummary(data);
+        try {
+          await navigator.clipboard.writeText(txt);
+          $('#stamp').textContent = 'Copiado para a área de transferência';
+        } catch (err) {
+          alert('Não foi possível copiar automaticamente. Selecione o texto do resumo e copie manualmente.');
+        }
+      });
+
+      // Imprimir
+      $('#btnPrint').addEventListener('click', () => window.print());
+
+      // Limpar
+      $('#btnClear').addEventListener('click', () => {
+        if (confirm('Limpar rascunho salvo e campos do formulário?')) {
+          clearDraft();
+          $('#' + FORM_ID).reset();
+          $('#summary').textContent = 'Preencha o formulário e clique em “Gerar resumo”.';
+          $('#stamp').textContent = '';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
